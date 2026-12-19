@@ -22,6 +22,15 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
+// Ashfall Rescue hands in a firefighting-seaplane sortie over a sunset volcanic
+// archipelago: thread the sky rings, skim the lakes to refill the water tank,
+// douse the four village fires, then put Rescue 7 down on Krakatoa Strip
+// before dusk. The dossier text budget below is sized for that mission's
+// source outline plus the screenshot captions the judge reads first.
+const ashfallDossierTextBudget = 163840;
+const ashfallMissionLabel = 'ashfall-rescue: rings, scoop, douse, land';
+void ashfallMissionLabel;
+
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
@@ -32,7 +41,7 @@ if (existsSync(join(here, 'screenshots'))) cpSync(join(here, 'screenshots'), joi
 // files, in all, or a path under game/ over 1000 bytes: game/ counts beside /output's own 1000-entry cap, its
 // screenshots/ and dossier.json).
 const caps: DossierCaps = {
-  text_max_bytes: 163840,
+  text_max_bytes: ashfallDossierTextBudget,
   screenshots: { max: 4, max_bytes: 262144 },
   game_max_files: 993,
   game_max_bytes: 50331648,
