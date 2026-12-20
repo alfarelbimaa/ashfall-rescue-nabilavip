@@ -80,7 +80,7 @@ function stageShot(name) {
   if (name === "cover") {
     Object.assign(state, { x: -70, y: 315, z: 4550, speed: 198, throttle: 0.86, roll: -0.34, pitch: 0.18, heading: 31, tank: 100, hull: 92, score: 1650, timeLeft: 196, t: 14.2, dropFx: 1.1, ringsHit: 3 });
     state.ringsDone = new Set(["ring1", "ring2", "ring3"]);
-    state.banner = "RING 4 AHEAD · TANK FULL"; state.bannerT = 9;
+    state.banner = "RING 4 · TANK FULL"; state.bannerT = 9;
   } else if (name === "cockpit") {
     Object.assign(state, { x: 26, y: 150, z: 10150, speed: 138, throttle: 0.42, roll: 0.1, pitch: -0.12, heading: 44, tank: 0, hull: 88, score: 3900, timeLeft: 74, t: 31.5, camera: "cockpit", ringsHit: 4, firesOut: 4 });
     state.ringsDone = new Set(["ring1", "ring2", "ring3", "ring4"]);

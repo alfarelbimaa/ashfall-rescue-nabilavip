@@ -120,7 +120,7 @@ export function drawRings(ctx, W, H, s) {
       ctx.fillStyle = i % 2 ? "#ff5964" : "#ffffff";
       ctx.beginPath(); ctx.arc(p.x + Math.cos(a) * r, p.y + Math.sin(a) * r * 0.94, Math.max(2.5, 8 * p.scale), 0, 7); ctx.fill();
     }
-    if (p.dz < 2800) label(ctx, p.x, p.y - r - 18, `${ring.label} · FLY THROUGH`, "#ffe9a8", Math.max(13, 20 * p.scale + 8));
+    // Ring name lives in the HUD target chip; no in-world label (decluttered v2).
   }
 }
 export function drawFires(ctx, W, H, s) {
@@ -153,7 +153,7 @@ export function drawFires(ctx, W, H, s) {
     }
     ctx.fillStyle = "#ffe9a8";
     for (let i = 0; i < 18; i++) { const q = seeded(i * 41 + Math.floor(s.t * 3)); ctx.beginPath(); ctx.arc(p.x + (q - 0.5) * 230 * u, p.y - q * 210 * u, Math.max(1.4, 3.4 * u), 0, 7); ctx.fill(); }
-    if (p.dz < 3000) label(ctx, p.x, p.y - 250 * u, `🔥 ${fire.label} · SPACE = DROP`, "#ffc4a3", Math.max(13, 20 * u + 8));
+    if (p.dz < 900) label(ctx, p.x, p.y - 250 * u, `🔥 ${fire.label} · SPACE = DROP`, "#ffc4a3", Math.max(13, 20 * u + 8));
   }
 }
 export function drawRunway(ctx, W, H, s) {
